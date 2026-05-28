@@ -236,3 +236,4 @@ npm run db:studio    # Prisma Studio (veritabanı GUI)
 ---
 
 *Dijitalin mutfağında lezzetle yapıldı. 🍳*
+# mutfak
