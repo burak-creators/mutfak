@@ -1,0 +1,120 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Settings {
+  id             Int     @id @default(1)
+  siteTitle      String? @default("Mutfak Dijital Ajans")
+  contactEmail   String?
+  contactPhone   String?
+  contactAddress String?
+  seoDescription String? @default("Dijitalin mutfağında lezzetli işler yapıyoruz.")
+}
+
+model Post {
+  id         String   @id @default(cuid())
+  title      String
+  slug       String   @unique
+  excerpt    String   @default("")
+  content    String   @default("")
+  coverImage String?
+  published  Boolean  @default(false)
+  featured   Boolean  @default(false)
+  viewCount  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model PortfolioItem {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String?  @default("")
+  category    String   @default("Genel")
+  coverImage  String?
+  featured    Boolean  @default(false)
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model AboutPage {
+  id      Int    @id @default(1)
+  content String @default("<h2>Merhaba, biz Mutfak!</h2><p>Dijitalin mutfağında lezzetli işler yapıyoruz.</p>")
+}
+
+model Moodboard {
+  id        String   @id @default(cuid())
+  title     String
+  content   String   @default("")
+  color     String   @default("#FF4500")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  read      Boolean  @default(false)
+  source    String   @default("contact")
+  createdAt DateTime @default(now())
+}
+
+model AIProfile {
+  id           String     @id @default(cuid())
+  name         String     @unique
+  role         String
+  personality  String
+  systemPrompt String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  chats        AIChat[]
+}
+
+model AIChat {
+  id        String      @id @default(cuid())
+  title     String      @default("Yeni Sohbet")
+  profileId String
+  profile   AIProfile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  messages  AIMessage[]
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model AIMessage {
+  id        String   @id @default(cuid())
+  chatId    String
+  chat      AIChat   @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  role      String
+  content   String
+  createdAt DateTime @default(now())
+}
+
+model AIBrand {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  website     String?
+  description String?
+  industry    String?
+  notes       String?
+  embedding   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

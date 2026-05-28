@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+ :root,
+html.dark {
+  --bg: 10 10 10;
+  --fg: 240 235 225;
+  --accent: 255 69 0;
+}
+
+html.light {
+  --bg: 248 248 248;
+  --fg: 15 15 15;
+  --accent: 255 69 0;
+}
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: rgba(255, 69, 0, 0.3);
+    color: #F0EBE1;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FF4500;
+  }
+}
+
+@layer components {
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  .text-display {
+    font-family: var(--font-syne);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-accent text-white font-display font-semibold text-sm tracking-wide rounded-full transition-all duration-200 hover:bg-accent-hover hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 border border-border text-fg font-body text-sm rounded-full transition-all duration-200 hover:border-fg/20 hover:bg-bg-tertiary;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-fg-muted font-body text-sm rounded-lg transition-all duration-200 hover:text-fg hover:bg-bg-tertiary;
+  }
+
+  .card {
+    @apply bg-bg-secondary border border-border rounded-2xl overflow-hidden transition-all duration-300 hover:border-fg/10;
+  }
+
+  .section-label {
+    @apply text-xs font-mono font-medium tracking-widest uppercase text-accent;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-6 lg:px-12;
+  }
+
+  /* TipTap editor styles */
+  .tiptap-content {
+    @apply text-fg leading-relaxed;
+  }
+
+  .tiptap-content h1 {
+    @apply text-4xl font-display font-bold tracking-tight mt-8 mb-4;
+  }
+
+  .tiptap-content h2 {
+    @apply text-3xl font-display font-bold tracking-tight mt-8 mb-4;
+  }
+
+  .tiptap-content h3 {
+    @apply text-2xl font-display font-semibold tracking-tight mt-6 mb-3;
+  }
+
+  .tiptap-content p {
+    @apply mb-4 text-fg/80 leading-7;
+  }
+
+  .tiptap-content a {
+    @apply text-accent underline underline-offset-2 hover:text-accent-hover;
+  }
+
+  .tiptap-content ul {
+    @apply list-disc list-inside mb-4 space-y-1 text-fg/80;
+  }
+
+  .tiptap-content ol {
+    @apply list-decimal list-inside mb-4 space-y-1 text-fg/80;
+  }
+
+  .tiptap-content blockquote {
+    @apply border-l-4 border-accent pl-6 italic text-fg-muted my-6;
+  }
+
+  .tiptap-content code {
+    @apply font-mono text-sm bg-bg-tertiary px-2 py-0.5 rounded text-accent;
+  }
+
+  .tiptap-content pre {
+    @apply font-mono text-sm bg-bg-tertiary p-4 rounded-lg my-4 overflow-x-auto;
+  }
+
+  .tiptap-content img {
+    @apply rounded-xl my-6 w-full;
+  }
+
+  .tiptap-content strong {
+    @apply font-semibold text-fg;
+  }
+
+  /* Admin sidebar */
+  .admin-nav-link {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-body text-fg-muted transition-all duration-150 hover:bg-bg-tertiary hover:text-fg;
+  }
+
+  .admin-nav-link.active {
+    @apply bg-accent/10 text-accent;
+  }
+}
+
+/* Chat widget animation */
+@keyframes chat-bounce {
+  0%, 80%, 100% { transform: scale(0) }
+  40% { transform: scale(1) }
+}
+.chat-dot {
+  animation: chat-bounce 1.4s infinite ease-in-out both;
+}
+.chat-dot:nth-child(2) { animation-delay: 0.16s; }
+.chat-dot:nth-child(3) { animation-delay: 0.32s; }
+
+/* Cursor blink */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1 }
+  50% { opacity: 0 }
+}
+.cursor-blink {
+  animation: cursor-blink 1s step-end infinite;
+}
